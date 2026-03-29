@@ -72,28 +72,6 @@ for i in range (line):
         affichage_ligne +=f"{n:^5} |"
     print(affichage_ligne)
 print("Bye!")
-"""# On parcourt chaque case du tableau (i, j)
-for i1 in range(line):
-    for j1 in range(column):
-        
-        # On suppose que la case actuelle est le minimum
-        i_min, j_min = i1, j1
-        
-        # On cherche un plus petit dans TOUT le reste du tableau
-        for i2 in range(i1, line):
-            # Si on est sur la même ligne que i1, on commence à j1 + 1
-            debut_j = j1 + 1 if i2 == i1 else 0
-            for j2 in range(debut_j, column):
-                
-                # Comparaison (selon l'ordre choisi)
-                if ordre == 'C':
-                    if tab[i2][j2] < tab[i_min][j_min]:
-                        i_min, j_min = i2, j2
-                else: # Décroissant
-                    if tab[i2][j2] > tab[i_min][j_min]:
-                        i_min, j_min = i2, j2
 
-        # On échange la valeur de la case actuelle (i1, j1) avec le min trouvé
-        tab[i1][j1], tab[i_min][j_min] = tab[i_min][j_min], tab[i1][j1]"""
 
     
