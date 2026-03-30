@@ -1,0 +1,170 @@
+# =========================================================
+# PROGRAMME : TRI PAR INSERTION SUR UNE MATRICE 2D
+# OBJECTIF : Permettre à l'utilisateur de saisir une matrice,
+# la trier (croissant ou décroissant) et l'afficher triée.
+# =========================================================
+
+
+# =========================================================
+# FONCTION : Création et saisie de la matrice
+# =========================================================
+def creer_matrice(lignes, colonnes):
+    """
+    Cette fonction permet à l'utilisateur de remplir une matrice 2D.
+
+    Fonctionnement :
+    - On crée une liste vide appelée matrice
+    - Pour chaque ligne, on crée une sous-liste
+    - On demande à l'utilisateur de saisir chaque valeur
+    - On ajoute les valeurs dans la ligne, puis la ligne dans la matrice
+    """
+
+    matrice = []
+
+    for i in range(lignes):
+        ligne = []
+
+        for j in range(colonnes):
+            valeur = int(input(f"Entrer la valeur [{i}][{j}] : "))
+            ligne.append(valeur)
+
+        matrice.append(ligne)
+
+    return matrice
+
+
+# =========================================================
+# FONCTION : Transformer la matrice 2D en liste 1D
+# =========================================================
+def aplatir_matrice(matrice):
+    """
+    Cette fonction transforme une matrice 2D en liste 1D.
+
+    Pourquoi ?
+    - Le tri par insertion est plus simple à appliquer sur une liste 1D
+
+    Fonctionnement :
+    - On parcourt chaque ligne puis chaque élément
+    - On ajoute chaque élément dans une nouvelle liste
+    """
+
+    tableau = []
+
+    for ligne in matrice:
+        for valeur in ligne:
+            tableau.append(valeur)
+
+    return tableau
+
+
+# =========================================================
+# FONCTION : Tri par insertion
+# =========================================================
+def tri_insertion(tableau, ordre):
+    """
+    Cette fonction trie une liste en utilisant l'algorithme du tri par insertion.
+
+    Principe du tri par insertion :
+    - On considère que le premier élément est déjà trié
+    - On prend le deuxième élément et on l'insère à la bonne position
+    - On répète avec tous les éléments suivants
+    - À chaque étape, la partie gauche du tableau est triée
+
+    Paramètre ordre :
+    - "croissant" : du plus petit au plus grand
+    - "decroissant" : du plus grand au plus petit
+    """
+
+    n = len(tableau)
+
+    # On commence à partir du deuxième élément
+    for i in range(1, n):
+
+        # On garde la valeur à insérer
+        cle = tableau[i]
+
+        # j représente la position dans la partie déjà triée
+        j = i - 1
+
+        # TRI CROISSANT
+        if ordre == "croissant":
+
+            # On décale les éléments plus grands vers la droite
+            while j >= 0 and tableau[j] > cle:
+                tableau[j + 1] = tableau[j]
+                j -= 1
+
+        # TRI DÉCROISSANT
+        elif ordre == "decroissant":
+
+            # On décale les éléments plus petits vers la droite
+            while j >= 0 and tableau[j] < cle:
+                tableau[j + 1] = tableau[j]
+                j -= 1
+
+        # On place la valeur à sa bonne position
+        tableau[j + 1] = cle
+
+    return tableau
+
+
+# =========================================================
+# FONCTION : Reconstruction de la matrice 2D
+# =========================================================
+def reconstruire_matrice(tableau, lignes, colonnes):
+    """
+    Cette fonction transforme une liste 1D triée en matrice 2D.
+
+    Fonctionnement :
+    - On parcourt la liste triée
+    - On remplit la matrice ligne par ligne
+    """
+
+    matrice = []
+    index = 0
+
+    for i in range(lignes):
+        ligne = []
+
+        for j in range(colonnes):
+            ligne.append(tableau[index])
+            index += 1
+
+        matrice.append(ligne)
+
+    return matrice
+
+
+# =========================================================
+# PROGRAMME PRINCIPAL
+# =========================================================
+
+# Saisie des dimensions
+lignes = int(input("Entrer le nombre de lignes : "))
+colonnes = int(input("Entrer le nombre de colonnes : "))
+
+# Choix du tri
+ordre = input("Choisir le tri (croissant / decroissant) : ").lower()
+
+# Création de la matrice
+print("\nSaisie de la matrice :")
+matrice = creer_matrice(lignes, colonnes)
+
+# Affichage matrice initiale
+print("\nMatrice initiale :")
+for ligne in matrice:
+    print(ligne)
+
+# Transformation en liste 1D
+tableau = aplatir_matrice(matrice)
+
+# Tri par insertion
+tableau_trie = tri_insertion(tableau, ordre)
+
+# Reconstruction en matrice 2D
+matrice_triee = reconstruire_matrice(tableau_trie, lignes, colonnes)
+
+# Affichage final
+print("\nMatrice triée :", ordre)
+for ligne in matrice_triee:
+    print(ligne)
